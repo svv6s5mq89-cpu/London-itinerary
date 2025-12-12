@@ -1,0 +1,1335 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<!-- Opens metadata container-->
+<head>
+
+<!-- Character encoding and responsiveness -->
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!-- SEO does not appear on page -->
+<title>London Itinerary</title>
+
+<!-- Connects html to Tailwind CSS -->
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
+
+<script src="https://cdn.tailwindcss.com"></script>
+
+<script>
+// JS START: Defines color palette
+tailwind.config = {
+theme: {
+extend: {
+colors: {
+'holly': '#B22222',
+'bow': '#7E2625',
+'warm-wood': '#3C1B0F',
+'candle': '#F1ECDB',
+'leaf': '#868859',
+'juniper': '#292F17',
+'frost': '#E0DED3',
+'pure-white': '#FFFFFF',
+},
+
+
+// Custom Font Generation
+fontFamily: {
+
+// Sets 'Inter' as the default font for sans serif
+sans: ['Inter', 'sans-serif'],
+}
+}
+}
+}
+//JS END
+</script>
+
+<style>
+/* CSS START: Page Body Style */
+body {
+
+/* Sets fallback for primary font */
+font-family: 'Inter', sans-serif;
+}
+
+/* Schedule Toggle (Open state and animation) */
+#scheduleContent {
+max-height: 2000px;
+overflow: hidden;
+transition: max-height 0.4s ease-out, opacity 0.3s ease-out;
+}
+
+/* Schedule Toggle (closed state) */
+#scheduleContent.hidden {
+max-height: 0;
+opacity: 0;
+}
+
+/* Custom Festive Script Font Class */
+.font-festive {
+    font-family: 'Great Vibes', cursive !important; 
+/* Use !important to guarantee override */
+}
+
+/* Custom Text Outline/Highlight (Blurred Offset Tracing Effect) */
+.text-shadow-subtle {
+    /* Creates a blurred tracing effect: 1px offset right, 0px offset down, 1px blur, using Pure White */
+    text-shadow: 2px 1px 1px #3C1B0F; 
+}
+
+/* CSS END */
+</style>
+
+<!-- Close metadata container -->
+</head>
+
+<!--Opens main content body: Makes body as tall as users screen, applies 2rem of padding on all sides, background color set to worm wood, text default color set to candle -->
+<body class="min-h-screen p-4 bg-warm-wood text-candle">
+
+<!-- Main Content Box Format Start: Max width 56rem, centers the content it box, box bg color set to candle, applies a shadow, rounds the corners, cleans up edges-->
+<div class="max-w-6xl mx-auto bg-candle shadow-2xl rounded-xl overflow-hidden">
+
+<div id="day-planner-container">
+<div class="px-8 pt-4 pb-2 bg-leaf">
+    <select id="daySelector" class="bg-frost text-juniper border border-juniper font-sm font-semibold text-base rounded-lg focus:ring-warm-wood focus:border-warm-wood block w-full p-2.5 shadow-md" onchange="switchDay()">
+    <option value="day1-content">Thu Dec 11th - Arrival</option>
+    <option value="day2-content"selected>Fri Dec 12th - Attractions</option>
+    <option value="day3-content">Sat Dec 13th - Hercules</option>
+    <option value="day4-content">Sun Dec 14th - Zoo</option>
+    <option value="day5-content">Mon Dec 15th - HP</option>
+    <option value="day6-content">Tue Dec 16th - Mormon</option>
+    <option value="day7-content">Wed Dec 17th - Departure</option>
+</select>
+</div>
+
+<div id="day1-content" class="day-content">
+<header class="bg-leaf text-candle p-8">
+
+<!-- Main Title/Heading 1: sets font size to 2.25rem, makes the font thick and heavy, adds 1rem of soace beneath, makes the letters closer together -->
+<h1 class="text-5xl font-extrabold mb-4 tracking-tight font-festive text-center text-shadow-subtle">
+London Day 1
+</h1>
+
+<!-- Theme Tag Settling In: text color set to warm wood, bg color set to candle, rounds the corners, fills tag box perfectly, adds internal padding, adds external margin, Creates an indented look -->
+<div class="text-center">
+    <p id="subtitle-settling" class="text-bow bg-frost rounded-lg inline-block px-3 py-1 text-sm font-semibold shadow-inner mr-2 mb-2">
+    Settling In
+    </p>
+
+    <p id="subtitle-food" class="text-bow bg-frost rounded-lg inline-block px-3 py-1 text-sm font-semibold shadow-inner mr-2 mb-2">
+    Fast Food Tasting
+    </p>
+
+    <p id="subtitle-drinks" class="text-bow bg-frost rounded-lg inline-block px-3 py-1 text-sm font-semibold shadow-inner mr-2">
+    Drinks with a View
+    </p>
+</div>
+
+</header>
+
+
+<!-- Section Start Theme: Adds 2rem of padding space inside section on all sides, sets a 4px bottom border, border color leaf at 50% transparency)-->
+
+<section class="p-4 border-4 border-leaf/80 bg-frost">
+
+    <div class="grid grid-cols-1 gap-4 text-sm">
+
+        <div class="bg-juniper/80 p-4 rounded-lg border-4 border-leaf">
+            <p class="font-semibold text-candle">Settling In:</p>
+            <p class="text-candle">Check In to the Gyle, equip the room with snack and flowers, unpack and rest</p>
+        </div>
+
+        <div class="bg-bow/80 p-4 rounded-lg border-4 border-leaf">
+            <p class="font-semibold text-candle">Fast Food Tasting:</p>
+            <p class="text-candle">Burger King in another country! Justin's first vegan Chicken Royale</p>
+        </div>
+
+        <div class="bg-juniper/80 p-4 rounded-lg border-4 border-leaf">
+            <p class="font-semibold text-candle">Drinks with a View:</p>
+            <p class="text-candle">Drinks on the 10th Floor of the Standard, beautiful views of London for our first night</p>
+        </div>
+
+        </div>
+</section>
+
+<section class="py-8 px-4 bg-leaf">
+
+   <div class="flex justify-between items-center mb-4">
+
+    <h2 class="text-2xl font-bold text-candle">
+        Schedule
+    </h2>
+
+</div>
+
+    <div id="scheduleContent" class="">
+
+        <div class="overflow-x-auto shadow-lg rounded-lg border border-leaf/30">
+
+            <table class="divide-y divide-juniper/20 table-fixed w-full">
+
+              <thead class="bg-bow text-candle">
+    <tr>
+        <th scope="col" class="w-[90px] pl-4 py-3 text-left text-sm font-bold uppercase tracking-wider rounded-tl-lg">
+            Time
+        </th>
+        <th scope="col" class="w-[200px] px-4 py-3 text-left text-sm font-bold uppercase tracking-wider border-l border-leaf">
+            Activity
+        </th>
+        <th scope="col" class="w-[250px] px-4 py-3 text-left text-sm font-bold uppercase tracking-wider rounded-tr-lg border-l border-leaf">
+            Notes
+        </th>
+    </tr>
+</thead>
+
+                <tbody class="bg-candle divide-y divide-leaf/50 text-juniper">
+
+                    <tr>
+                        <td class="pl-3 py-2 text-left font-bold bg-bow/80 text-candle">1:15 PM</td>
+                        <td class="px-3 py-2 font-semibold border-l border-leaf/50 text-juniper">Arrive at Heathrow</td>
+                        <td class="px-3 py-2 text-juniper border-l border-leaf/50">Head towards Immigration</td>
+                    </tr>
+
+                    <tr>
+                        <td class="pl-3 py-2 text-left font-bold bg-bow/80 text-candle">1:30 PM</td>
+                        <td class="px-3 py-2 font-semibold border-l border-leaf/50 text-juniper">Baggage & Immigration</td>
+                        <td class="px-3 py-2 text-juniper border-l border-leaf/50">Allow 75 minutes for this step.</td>
+                    </tr>
+
+                    <tr>
+                        <td class="pl-3 py-2 text-left font-bold bg-bow/80 text-candle">2:30 PM</td>
+                        <td class="px-3 py-2 font-semibold border-l border-leaf/50 text-juniper">Tube to Kings Cross</td>
+                        <td class="px-3 py-2 text-juniper border-l border-leaf/50">Load up oyster card. Take the Piccadilly line to King's Cross.</td>
+                    </tr>
+
+                    <tr>
+                        <td class="pl-3 py-2 text-left font-bold bg-bow/80 text-candle">3:30 PM</td>
+                        <td class="px-3 py-2 font-semibold border-l border-leaf/50 text-juniper">Walk to The Gyle</td>
+                        <td class="px-3 py-2 text-juniper border-l border-leaf/50">Short walk from Kings Cross tube exit.</td>
+                    </tr>
+
+                    <tr>
+                        <td class="pl-3 py-2 text-left font-bold bg-bow/80 text-candle">3:45 PM</td>
+                        <td class="px-3 py-2 font-semibold border-l border-leaf/50 text-juniper">Check in</td>
+                        <td class="px-3 py-2 text-juniper border-l border-leaf/50">Ask for a vase for flowers!</td>
+                    </tr>
+
+                    <tr>
+                        <td class="pl-3 py-2 text-left font-bold bg-bow/80 text-candle">4:00 PM</td>
+                        <td class="px-3 py-2 font-semibold border-l border-leaf/50 text-juniper">Supplies: Waitrose</td>
+                        <td class="px-3 py-2 text-juniper border-l border-leaf/50">Buy flowers and snacks for the week.</td>
+                    </tr>
+
+                    <tr>
+                        <td class="pl-3 py-2 text-left font-bold bg-bow/80 text-candle">4:45 PM</td>
+                        <td class="px-3 py-2 font-semibold border-l border-leaf/50 text-juniper">Unpack & Relax</td>
+                        <td class="px-3 py-2 text-juniper border-l border-leaf/50">Jet lag recovery time, set up the flowers. Unpack bags, take a nap.</td>
+                    </tr>
+
+                    <tr>
+                        <td class="pl-3 py-2 text-left font-bold bg-bow/80 text-candle">6:45 PM</td>
+                        <td class="px-3 py-2 font-semibold border-l border-leaf/50 text-juniper">Get ready for dinner</td>
+                        <td class="px-3 py-2 text-juniper border-l border-leaf/50">Walk towrds Burger King around 7:00</td>
+                    </tr>
+
+                    <tr>
+                        <td class="pl-3 py-2 text-left font-bold bg-bow/80 text-candle">7:15 PM</td>
+                        <td class="px-3 py-2 font-semibold border-l border-leaf/50 text-juniper">Dinner: Burger King</td>
+                        <td class="px-3 py-2 text-juniper border-l border-leaf/50">3 min from hotel</td>
+                    </tr>
+
+                    <tr>
+                        <td class="pl-3 py-2 text-left font-bold bg-bow/80 text-candle">8:15 PM</td>
+                        <td class="px-3 py-2 font-semibold border-l border-leaf/50 text-juniper">Drinks: Sweeties</td>
+                        <td class="px-3 py-2 text-juniper border-l border-leaf/50">Walk to the standard hotel from Burger King for coktails on the 10th floor with a great view of London.</td>
+                    </tr>
+
+                    <tr>
+                        <td class="pl-3 py-2 text-left font-bold bg-bow/80 text-candle">9:15 PM</td>
+                        <td class="px-3 py-2 font-semibold border-l border-leaf/50 text-juniper">Walk back & Wind down </td>
+                        <td class="px-3 py-2 text-juniper border-l border-leaf/50">Enjoy the lights around Kings Cross.</td>
+                    </tr>
+
+                    <tr>
+                        <td class="pl-3 py-2 text-left font-bold bg-bow/80 text-candle">10:00 PM</td>
+                        <td class="px-3 py-2 font-semibold border-l border-leaf/50 text-juniper">Good night!</td>
+                        <td class="px-3 py-2 text-juniper border-l border-leaf/50">Set alarm for Day 2!</td>
+                    </tr>
+
+                    </tbody>
+            </table>
+        </div>
+    </div>
+</section>
+</div>
+
+<div id="day2-content" class="day-content">
+<header class="bg-leaf text-candle p-8">
+
+<!-- Main Title/Heading 1: sets font size to 2.25rem, makes the font thick and heavy, adds 1rem of soace beneath, makes the letters closer together -->
+<h1 class="text-5xl font-extrabold mb-4 tracking-tight font-festive text-center text-shadow-subtle">
+London Day 2
+</h1>
+
+<!-- Theme Tag Settling In: text color set to warm wood, bg color set to candle, rounds the corners, fills tag box perfectly, adds internal padding, adds external margin, Creates an indented look -->
+<div class="text-center">
+    <p id="subtitle-settling" class="text-bow bg-frost rounded-lg inline-block px-3 py-1 text-sm font-semibold shadow-inner mr-2 mb-2">
+    Spoons Bfast
+    </p>
+
+    <p id="subtitle-food" class="text-bow bg-frost rounded-lg inline-block px-3 py-1 text-sm font-semibold shadow-inner mr-2 mb-2">
+    London Attractions
+    </p>
+
+    <p id="subtitle-drinks" class="text-bow bg-frost rounded-lg inline-block px-3 py-1 text-sm font-semibold shadow-inner mr-2">
+    Unpack and Unwind
+    </p>
+</div>
+
+</header>
+
+
+<!-- Section Start Theme: Adds 2rem of padding space inside section on all sides, sets a 4px bottom border, border color leaf at 50% transparency)-->
+
+<section class="p-4 border-4 border-leaf/80 bg-frost">
+
+    <div class="grid grid-cols-1 gap-4 text-sm">
+
+        <div class="bg-juniper/80 p-4 rounded-lg border-4 border-leaf">
+            <p class="font-semibold text-candle">Spoons Bfast:</p>
+            <p class="text-candle">First Spoon's visit, full vegan english breakfast</p>
+        </div>
+
+        <div class="bg-bow/80 p-4 rounded-lg border-4 border-leaf">
+            <p class="font-semibold text-candle">London Attractions:</p>
+            <p class="text-candle">Aquarium (penguins!), London Eye, Shrek, Dungeon, & Bus Tour</p>
+        </div>
+
+        <div class="bg-juniper/80 p-4 rounded-lg border-4 border-leaf">
+            <p class="font-semibold text-candle">Unpack and Unwind:</p>
+            <p class="text-candle">Grab supplies at waitrose, Finish unpacking, get orientated with our hotel/surroundings, early night</p>
+        </div>
+
+        </div>
+</section>
+
+<section class="py-8 px-4 bg-leaf">
+
+   <div class="flex justify-between items-center mb-4">
+
+    <h2 class="text-2xl font-bold text-candle">
+        Schedule
+    </h2>
+
+</div>
+
+    <div id="scheduleContent" class="">
+
+        <div class="overflow-x-auto shadow-lg rounded-lg border border-leaf/30">
+
+            <table class="divide-y divide-juniper/20 table-fixed w-full">
+
+              <thead class="bg-bow text-candle">
+    <tr>
+        <th scope="col" class="w-[90px] pl-4 py-3 text-left text-sm font-bold uppercase tracking-wider rounded-tl-lg">
+            Time
+        </th>
+        <th scope="col" class="w-[200px] px-4 py-3 text-left text-sm font-bold uppercase tracking-wider border-l border-leaf">
+            Activity
+        </th>
+        <th scope="col" class="w-[250px] px-4 py-3 text-left text-sm font-bold uppercase tracking-wider rounded-tr-lg border-l border-leaf">
+            Notes
+        </th>
+    </tr>
+</thead>
+
+                <tbody class="bg-candle divide-y divide-leaf/50 text-juniper">
+
+                    <tr>
+                        <td class="pl-3 py-2 text-left font-bold bg-bow/80 text-candle">6:30 AM</td>
+                        <td class="px-3 py-2 font-semibold border-l border-leaf/50 text-juniper">Breakfast at Spoons</td>
+                        <td class="px-3 py-2 text-juniper border-l border-leaf/50">The Barrel Vault at Kings Cross</td>
+                    </tr>
+
+                    <tr>
+                        <td class="pl-3 py-2 text-left font-bold bg-bow/80 text-candle">7:30 AM</td>
+                        <td class="px-3 py-2 font-semibold border-l border-leaf/50 text-juniper">Grab supplies for the room at Waitrose</td>
+                        <td class="px-3 py-2 text-juniper border-l border-leaf/50">Water, drinks, snacks, and emergency meals</td>
+                    </tr>
+
+                    <tr>
+                        <td class="pl-3 py-2 text-left font-bold bg-bow/80 text-candle">8:00 AM</td>
+                        <td class="px-3 py-2 font-semibold border-l border-leaf/50 text-juniper">Get Ready</td>
+                        <td class="px-3 py-2 text-juniper border-l border-leaf/50">Dressed and ready for a full day out and walking</td>
+                    </tr>
+
+                    <tr>
+                        <td class="pl-3 py-2 text-left font-bold bg-bow/80 text-candle">9:15 AM</td>
+                        <td class="px-3 py-2 font-semibold border-l border-leaf/50 text-juniper">Tube Transport to London Eye</td>
+                        <td class="px-3 py-2 text-juniper border-l border-leaf/50">Take Victoria Line to Oxford Circus, switch to Bakerloo and take to Embankment, walk across bridge</td>
+                    </tr>
+
+                    <tr>
+                        <td class="pl-3 py-2 text-left font-bold bg-bow/80 text-candle">10:00 AM</td>
+                        <td class="px-3 py-2 font-semibold border-l border-leaf/50 text-juniper">Aquarium</td>
+                        <td class="px-3 py-2 text-juniper border-l border-leaf/50">Penguins!</td>
+                    </tr>
+
+                    <tr>
+                        <td class="pl-3 py-2 text-left font-bold bg-bow/80 text-candle">11:00 AM</td>
+                        <td class="px-3 py-2 font-semibold border-l border-leaf/50 text-juniper">London Eye</td>
+                        <td class="px-3 py-2 text-juniper border-l border-leaf/50">30 minutes of beautiful London views</td>
+                    </tr>
+
+                    <tr>
+                        <td class="pl-3 py-2 text-left font-bold bg-bow/80 text-candle">12:00 PM</td>
+                        <td class="px-3 py-2 font-semibold border-l border-leaf/50 text-juniper">Shrek Adventure</td>
+                        <td class="px-3 py-2 text-juniper border-l border-leaf/50">60-75 minute experience, gift shop after</td>
+                    </tr>
+
+                    <tr>
+                        <td class="pl-3 py-2 text-left font-bold bg-bow/80 text-candle">2:00 PM</td>
+                        <td class="px-3 py-2 font-semibold border-l border-leaf/50 text-juniper">London Dungeon</td>
+                        <td class="px-3 py-2 text-juniper border-l border-leaf/50">75-90 minute experience, bar and gift shop afterwards </td>
+                    </tr>
+
+                    <tr>
+                        <td class="pl-3 py-2 text-left font-bold bg-bow/80 text-candle">4:00 PM</td>
+                        <td class="px-3 py-2 font-semibold border-l border-leaf/50 text-juniper">Bus Tour</td>
+                        <td class="px-3 py-2 text-juniper border-l border-leaf/50">If time permits, save for tomorrow if not. Keep in mind this is a 2.5 hr tour</td>
+                    </tr>
+
+                    <tr>
+                        <td class="pl-3 py-2 text-left font-bold bg-bow/80 text-candle">Evening</td>
+                        <td class="px-3 py-2 font-semibold border-l border-leaf/50 text-juniper">BrewDog</td>
+                        <td class="px-3 py-2 text-juniper border-l border-leaf/50">Stop for a beer at the local brewery</td>
+                    </tr>
+
+                    <tr>
+                        <td class="pl-3 py-2 text-left font-bold bg-bow/80 text-candle">Evening</td>
+                        <td class="px-3 py-2 font-semibold border-l border-leaf/50 text-juniper">Head to Kings Cross</td>
+                        <td class="px-3 py-2 text-juniper border-l border-leaf/50">Bakerloo to Victoria</td>
+                    </tr>
+
+                    <tr>
+                        <td class="pl-3 py-2 text-left font-bold bg-bow/80 text-candle">Evening</td>
+                        <td class="px-3 py-2 font-semibold border-l border-leaf/50 text-juniper">Dinner</td>
+                        <td class="px-3 py-2 text-juniper border-l border-leaf/50">Sit down dinner near Kings Cross</td>
+                    </tr>
+
+<tr>
+                        <td class="pl-3 py-2 text-left font-bold bg-bow/80 text-candle">Evening</td>
+                        <td class="px-3 py-2 font-semibold border-l border-leaf/50 text-juniper">Bed</td>
+                        <td class="px-3 py-2 text-juniper border-l border-leaf/50">Good Night!</td>
+                    </tr>
+
+                    </tbody>
+            </table>
+        </div>
+    </div>
+</section>
+</div>
+
+<div id="day3-content" class="day-content">
+<header class="bg-leaf text-candle p-8">
+
+<!-- Main Title/Heading 1: sets font size to 2.25rem, makes the font thick and heavy, adds 1rem of soace beneath, makes the letters closer together -->
+<h1 class="text-5xl font-extrabold mb-4 tracking-tight font-festive text-center text-shadow-subtle">
+London Day 3
+</h1>
+
+<!-- Theme Tag Settling In: text color set to warm wood, bg color set to candle, rounds the corners, fills tag box perfectly, adds internal padding, adds external margin, Creates an indented look -->
+<div class="text-center">
+    <p id="subtitle-settling" class="text-bow bg-frost rounded-lg inline-block px-3 py-1 text-sm font-semibold shadow-inner mr-2 mb-2">
+    Settling In
+    </p>
+
+    <p id="subtitle-food" class="text-bow bg-frost rounded-lg inline-block px-3 py-1 text-sm font-semibold shadow-inner mr-2 mb-2">
+    Fast Food Tasting
+    </p>
+
+    <p id="subtitle-drinks" class="text-bow bg-frost rounded-lg inline-block px-3 py-1 text-sm font-semibold shadow-inner mr-2">
+    Drinks with a View
+    </p>
+</div>
+
+</header>
+
+
+<!-- Section Start Theme: Adds 2rem of padding space inside section on all sides, sets a 4px bottom border, border color leaf at 50% transparency)-->
+
+<section class="p-4 border-4 border-leaf/80 bg-frost">
+
+    <div class="grid grid-cols-1 gap-4 text-sm">
+
+        <div class="bg-juniper/80 p-4 rounded-lg border-4 border-leaf">
+            <p class="font-semibold text-candle">Settling In:</p>
+            <p class="text-candle">Check In to the Gyle, equip the room with snack and flowers, unpack and rest</p>
+        </div>
+
+        <div class="bg-bow/80 p-4 rounded-lg border-4 border-leaf">
+            <p class="font-semibold text-candle">Fast Food Tasting:</p>
+            <p class="text-candle">Burger King in another country! Justin's first vegan Chicken Royale</p>
+        </div>
+
+        <div class="bg-juniper/80 p-4 rounded-lg border-4 border-leaf">
+            <p class="font-semibold text-candle">Drinks with a View:</p>
+            <p class="text-candle">Drinks on the 10th Floor of the Standard, beautiful views of London for our first night</p>
+        </div>
+
+        </div>
+</section>
+
+<section class="py-8 px-4 bg-leaf">
+
+   <div class="flex justify-between items-center mb-4">
+
+    <h2 class="text-2xl font-bold text-candle">
+        Schedule
+    </h2>
+
+</div>
+
+    <div id="scheduleContent" class="">
+
+        <div class="overflow-x-auto shadow-lg rounded-lg border border-leaf/30">
+
+            <table class="divide-y divide-juniper/20 table-fixed w-full">
+
+              <thead class="bg-bow text-candle">
+    <tr>
+        <th scope="col" class="w-[90px] pl-4 py-3 text-left text-sm font-bold uppercase tracking-wider rounded-tl-lg">
+            Time
+        </th>
+        <th scope="col" class="w-[200px] px-4 py-3 text-left text-sm font-bold uppercase tracking-wider border-l border-leaf">
+            Activity
+        </th>
+        <th scope="col" class="w-[250px] px-4 py-3 text-left text-sm font-bold uppercase tracking-wider rounded-tr-lg border-l border-leaf">
+            Notes
+        </th>
+    </tr>
+</thead>
+
+                <tbody class="bg-candle divide-y divide-leaf/50 text-juniper">
+
+                    <tr>
+                        <td class="pl-3 py-2 text-left font-bold bg-bow/80 text-candle">1:15 PM</td>
+                        <td class="px-3 py-2 font-semibold border-l border-leaf/50 text-juniper">Arrive at Heathrow</td>
+                        <td class="px-3 py-2 text-juniper border-l border-leaf/50">Head towards Immigration</td>
+                    </tr>
+
+                    <tr>
+                        <td class="pl-3 py-2 text-left font-bold bg-bow/80 text-candle">1:30 PM</td>
+                        <td class="px-3 py-2 font-semibold border-l border-leaf/50 text-juniper">Baggage & Immigration</td>
+                        <td class="px-3 py-2 text-juniper border-l border-leaf/50">Allow 75 minutes for this step.</td>
+                    </tr>
+
+                    <tr>
+                        <td class="pl-3 py-2 text-left font-bold bg-bow/80 text-candle">2:30 PM</td>
+                        <td class="px-3 py-2 font-semibold border-l border-leaf/50 text-juniper">Tube to Kings Cross</td>
+                        <td class="px-3 py-2 text-juniper border-l border-leaf/50">Load up oyster card. Take the Piccadilly line to King's Cross.</td>
+                    </tr>
+
+                    <tr>
+                        <td class="pl-3 py-2 text-left font-bold bg-bow/80 text-candle">3:30 PM</td>
+                        <td class="px-3 py-2 font-semibold border-l border-leaf/50 text-juniper">Walk to The Gyle</td>
+                        <td class="px-3 py-2 text-juniper border-l border-leaf/50">Short walk from Kings Cross tube exit.</td>
+                    </tr>
+
+                    <tr>
+                        <td class="pl-3 py-2 text-left font-bold bg-bow/80 text-candle">3:45 PM</td>
+                        <td class="px-3 py-2 font-semibold border-l border-leaf/50 text-juniper">Check in</td>
+                        <td class="px-3 py-2 text-juniper border-l border-leaf/50">Ask for a vase for flowers!</td>
+                    </tr>
+
+                    <tr>
+                        <td class="pl-3 py-2 text-left font-bold bg-bow/80 text-candle">4:00 PM</td>
+                        <td class="px-3 py-2 font-semibold border-l border-leaf/50 text-juniper">Supplies: Waitrose</td>
+                        <td class="px-3 py-2 text-juniper border-l border-leaf/50">Buy flowers and snacks for the week.</td>
+                    </tr>
+
+                    <tr>
+                        <td class="pl-3 py-2 text-left font-bold bg-bow/80 text-candle">4:45 PM</td>
+                        <td class="px-3 py-2 font-semibold border-l border-leaf/50 text-juniper">Unpack & Relax</td>
+                        <td class="px-3 py-2 text-juniper border-l border-leaf/50">Jet lag recovery time, set up the flowers. Unpack bags, take a nap.</td>
+                    </tr>
+
+                    <tr>
+                        <td class="pl-3 py-2 text-left font-bold bg-bow/80 text-candle">6:45 PM</td>
+                        <td class="px-3 py-2 font-semibold border-l border-leaf/50 text-juniper">Get ready for dinner</td>
+                        <td class="px-3 py-2 text-juniper border-l border-leaf/50">Walk towrds Burger King around 7:00</td>
+                    </tr>
+
+                    <tr>
+                        <td class="pl-3 py-2 text-left font-bold bg-bow/80 text-candle">7:15 PM</td>
+                        <td class="px-3 py-2 font-semibold border-l border-leaf/50 text-juniper">Dinner: Burger King</td>
+                        <td class="px-3 py-2 text-juniper border-l border-leaf/50">3 min from hotel</td>
+                    </tr>
+
+                    <tr>
+                        <td class="pl-3 py-2 text-left font-bold bg-bow/80 text-candle">8:15 PM</td>
+                        <td class="px-3 py-2 font-semibold border-l border-leaf/50 text-juniper">Drinks: Sweeties</td>
+                        <td class="px-3 py-2 text-juniper border-l border-leaf/50">Walk to the standard hotel from Burger King for coktails on the 10th floor with a great view of London.</td>
+                    </tr>
+
+                    <tr>
+                        <td class="pl-3 py-2 text-left font-bold bg-bow/80 text-candle">9:15 PM</td>
+                        <td class="px-3 py-2 font-semibold border-l border-leaf/50 text-juniper">Walk back & Wind down </td>
+                        <td class="px-3 py-2 text-juniper border-l border-leaf/50">Enjoy the lights around Kings Cross.</td>
+                    </tr>
+
+                    <tr>
+                        <td class="pl-3 py-2 text-left font-bold bg-bow/80 text-candle">10:00 PM</td>
+                        <td class="px-3 py-2 font-semibold border-l border-leaf/50 text-juniper">Good night!</td>
+                        <td class="px-3 py-2 text-juniper border-l border-leaf/50">Set alarm for Day 4!</td>
+                    </tr>
+
+                    </tbody>
+            </table>
+        </div>
+    </div>
+</section>
+</div>
+
+<div id="day4-content" class="day-content">
+<header class="bg-leaf text-candle p-8">
+
+<!-- Main Title/Heading 1: sets font size to 2.25rem, makes the font thick and heavy, adds 1rem of soace beneath, makes the letters closer together -->
+<h1 class="text-5xl font-extrabold mb-4 tracking-tight font-festive text-center text-shadow-subtle">
+London Day 4
+</h1>
+
+<!-- Theme Tag Settling In: text color set to warm wood, bg color set to candle, rounds the corners, fills tag box perfectly, adds internal padding, adds external margin, Creates an indented look -->
+<div class="text-center">
+    <p id="subtitle-settling" class="text-bow bg-frost rounded-lg inline-block px-3 py-1 text-sm font-semibold shadow-inner mr-2 mb-2">
+    Settling In
+    </p>
+
+    <p id="subtitle-food" class="text-bow bg-frost rounded-lg inline-block px-3 py-1 text-sm font-semibold shadow-inner mr-2 mb-2">
+    Fast Food Tasting
+    </p>
+
+    <p id="subtitle-drinks" class="text-bow bg-frost rounded-lg inline-block px-3 py-1 text-sm font-semibold shadow-inner mr-2">
+    Drinks with a View
+    </p>
+</div>
+
+</header>
+
+
+<!-- Section Start Theme: Adds 2rem of padding space inside section on all sides, sets a 4px bottom border, border color leaf at 50% transparency)-->
+
+<section class="p-4 border-4 border-leaf/80 bg-frost">
+
+    <div class="grid grid-cols-1 gap-4 text-sm">
+
+        <div class="bg-juniper/80 p-4 rounded-lg border-4 border-leaf">
+            <p class="font-semibold text-candle">Settling In:</p>
+            <p class="text-candle">Check In to the Gyle, equip the room with snack and flowers, unpack and rest</p>
+        </div>
+
+        <div class="bg-bow/80 p-4 rounded-lg border-4 border-leaf">
+            <p class="font-semibold text-candle">Fast Food Tasting:</p>
+            <p class="text-candle">Burger King in another country! Justin's first vegan Chicken Royale</p>
+        </div>
+
+        <div class="bg-juniper/80 p-4 rounded-lg border-4 border-leaf">
+            <p class="font-semibold text-candle">Drinks with a View:</p>
+            <p class="text-candle">Drinks on the 10th Floor of the Standard, beautiful views of London for our first night</p>
+        </div>
+
+        </div>
+</section>
+
+<section class="py-8 px-4 bg-leaf">
+
+   <div class="flex justify-between items-center mb-4">
+
+    <h2 class="text-2xl font-bold text-candle">
+        Schedule
+    </h2>
+
+</div>
+
+    <div id="scheduleContent" class="">
+
+        <div class="overflow-x-auto shadow-lg rounded-lg border border-leaf/30">
+
+            <table class="divide-y divide-juniper/20 table-fixed w-full">
+
+              <thead class="bg-bow text-candle">
+    <tr>
+        <th scope="col" class="w-[90px] pl-4 py-3 text-left text-sm font-bold uppercase tracking-wider rounded-tl-lg">
+            Time
+        </th>
+        <th scope="col" class="w-[200px] px-4 py-3 text-left text-sm font-bold uppercase tracking-wider border-l border-leaf">
+            Activity
+        </th>
+        <th scope="col" class="w-[250px] px-4 py-3 text-left text-sm font-bold uppercase tracking-wider rounded-tr-lg border-l border-leaf">
+            Notes
+        </th>
+    </tr>
+</thead>
+
+                <tbody class="bg-candle divide-y divide-leaf/50 text-juniper">
+
+                    <tr>
+                        <td class="pl-3 py-2 text-left font-bold bg-bow/80 text-candle">1:15 PM</td>
+                        <td class="px-3 py-2 font-semibold border-l border-leaf/50 text-juniper">Arrive at Heathrow</td>
+                        <td class="px-3 py-2 text-juniper border-l border-leaf/50">Head towards Immigration</td>
+                    </tr>
+
+                    <tr>
+                        <td class="pl-3 py-2 text-left font-bold bg-bow/80 text-candle">1:30 PM</td>
+                        <td class="px-3 py-2 font-semibold border-l border-leaf/50 text-juniper">Baggage & Immigration</td>
+                        <td class="px-3 py-2 text-juniper border-l border-leaf/50">Allow 75 minutes for this step.</td>
+                    </tr>
+
+                    <tr>
+                        <td class="pl-3 py-2 text-left font-bold bg-bow/80 text-candle">2:30 PM</td>
+                        <td class="px-3 py-2 font-semibold border-l border-leaf/50 text-juniper">Tube to Kings Cross</td>
+                        <td class="px-3 py-2 text-juniper border-l border-leaf/50">Load up oyster card. Take the Piccadilly line to King's Cross.</td>
+                    </tr>
+
+                    <tr>
+                        <td class="pl-3 py-2 text-left font-bold bg-bow/80 text-candle">3:30 PM</td>
+                        <td class="px-3 py-2 font-semibold border-l border-leaf/50 text-juniper">Walk to The Gyle</td>
+                        <td class="px-3 py-2 text-juniper border-l border-leaf/50">Short walk from Kings Cross tube exit.</td>
+                    </tr>
+
+                    <tr>
+                        <td class="pl-3 py-2 text-left font-bold bg-bow/80 text-candle">3:45 PM</td>
+                        <td class="px-3 py-2 font-semibold border-l border-leaf/50 text-juniper">Check in</td>
+                        <td class="px-3 py-2 text-juniper border-l border-leaf/50">Ask for a vase for flowers!</td>
+                    </tr>
+
+                    <tr>
+                        <td class="pl-3 py-2 text-left font-bold bg-bow/80 text-candle">4:00 PM</td>
+                        <td class="px-3 py-2 font-semibold border-l border-leaf/50 text-juniper">Supplies: Waitrose</td>
+                        <td class="px-3 py-2 text-juniper border-l border-leaf/50">Buy flowers and snacks for the week.</td>
+                    </tr>
+
+                    <tr>
+                        <td class="pl-3 py-2 text-left font-bold bg-bow/80 text-candle">4:45 PM</td>
+                        <td class="px-3 py-2 font-semibold border-l border-leaf/50 text-juniper">Unpack & Relax</td>
+                        <td class="px-3 py-2 text-juniper border-l border-leaf/50">Jet lag recovery time, set up the flowers. Unpack bags, take a nap.</td>
+                    </tr>
+
+                    <tr>
+                        <td class="pl-3 py-2 text-left font-bold bg-bow/80 text-candle">6:45 PM</td>
+                        <td class="px-3 py-2 font-semibold border-l border-leaf/50 text-juniper">Get ready for dinner</td>
+                        <td class="px-3 py-2 text-juniper border-l border-leaf/50">Walk towrds Burger King around 7:00</td>
+                    </tr>
+
+                    <tr>
+                        <td class="pl-3 py-2 text-left font-bold bg-bow/80 text-candle">7:15 PM</td>
+                        <td class="px-3 py-2 font-semibold border-l border-leaf/50 text-juniper">Dinner: Burger King</td>
+                        <td class="px-3 py-2 text-juniper border-l border-leaf/50">3 min from hotel</td>
+                    </tr>
+
+                    <tr>
+                        <td class="pl-3 py-2 text-left font-bold bg-bow/80 text-candle">8:15 PM</td>
+                        <td class="px-3 py-2 font-semibold border-l border-leaf/50 text-juniper">Drinks: Sweeties</td>
+                        <td class="px-3 py-2 text-juniper border-l border-leaf/50">Walk to the standard hotel from Burger King for coktails on the 10th floor with a great view of London.</td>
+                    </tr>
+
+                    <tr>
+                        <td class="pl-3 py-2 text-left font-bold bg-bow/80 text-candle">9:15 PM</td>
+                        <td class="px-3 py-2 font-semibold border-l border-leaf/50 text-juniper">Walk back & Wind down </td>
+                        <td class="px-3 py-2 text-juniper border-l border-leaf/50">Enjoy the lights around Kings Cross.</td>
+                    </tr>
+
+                    <tr>
+                        <td class="pl-3 py-2 text-left font-bold bg-bow/80 text-candle">10:00 PM</td>
+                        <td class="px-3 py-2 font-semibold border-l border-leaf/50 text-juniper">Good night!</td>
+                        <td class="px-3 py-2 text-juniper border-l border-leaf/50">Set alarm for Day 5!</td>
+                    </tr>
+
+                    </tbody>
+            </table>
+        </div>
+    </div>
+</section>
+</div>
+
+<div id="day5-content" class="day-content">
+<header class="bg-leaf text-candle p-8">
+
+<!-- Main Title/Heading 1: sets font size to 2.25rem, makes the font thick and heavy, adds 1rem of soace beneath, makes the letters closer together -->
+<h1 class="text-5xl font-extrabold mb-4 tracking-tight font-festive text-center text-shadow-subtle">
+London Day 5
+</h1>
+
+<!-- Theme Tag Settling In: text color set to warm wood, bg color set to candle, rounds the corners, fills tag box perfectly, adds internal padding, adds external margin, Creates an indented look -->
+<div class="text-center">
+    <p id="subtitle-settling" class="text-bow bg-frost rounded-lg inline-block px-3 py-1 text-sm font-semibold shadow-inner mr-2 mb-2">
+    Settling In
+    </p>
+
+    <p id="subtitle-food" class="text-bow bg-frost rounded-lg inline-block px-3 py-1 text-sm font-semibold shadow-inner mr-2 mb-2">
+    Fast Food Tasting
+    </p>
+
+    <p id="subtitle-drinks" class="text-bow bg-frost rounded-lg inline-block px-3 py-1 text-sm font-semibold shadow-inner mr-2">
+    Drinks with a View
+    </p>
+</div>
+
+</header>
+
+
+<!-- Section Start Theme: Adds 2rem of padding space inside section on all sides, sets a 4px bottom border, border color leaf at 50% transparency)-->
+
+<section class="p-4 border-4 border-leaf/80 bg-frost">
+
+    <div class="grid grid-cols-1 gap-4 text-sm">
+
+        <div class="bg-juniper/80 p-4 rounded-lg border-4 border-leaf">
+            <p class="font-semibold text-candle">Settling In:</p>
+            <p class="text-candle">Check In to the Gyle, equip the room with snack and flowers, unpack and rest</p>
+        </div>
+
+        <div class="bg-bow/80 p-4 rounded-lg border-4 border-leaf">
+            <p class="font-semibold text-candle">Fast Food Tasting:</p>
+            <p class="text-candle">Burger King in another country! Justin's first vegan Chicken Royale</p>
+        </div>
+
+        <div class="bg-juniper/80 p-4 rounded-lg border-4 border-leaf">
+            <p class="font-semibold text-candle">Drinks with a View:</p>
+            <p class="text-candle">Drinks on the 10th Floor of the Standard, beautiful views of London for our first night</p>
+        </div>
+
+        </div>
+</section>
+
+<section class="py-8 px-4 bg-leaf">
+
+   <div class="flex justify-between items-center mb-4">
+
+    <h2 class="text-2xl font-bold text-candle">
+        Schedule
+    </h2>
+
+</div>
+
+    <div id="scheduleContent" class="">
+
+        <div class="overflow-x-auto shadow-lg rounded-lg border border-leaf/30">
+
+            <table class="divide-y divide-juniper/20 table-fixed w-full">
+
+              <thead class="bg-bow text-candle">
+    <tr>
+        <th scope="col" class="w-[90px] pl-4 py-3 text-left text-sm font-bold uppercase tracking-wider rounded-tl-lg">
+            Time
+        </th>
+        <th scope="col" class="w-[200px] px-4 py-3 text-left text-sm font-bold uppercase tracking-wider border-l border-leaf">
+            Activity
+        </th>
+        <th scope="col" class="w-[250px] px-4 py-3 text-left text-sm font-bold uppercase tracking-wider rounded-tr-lg border-l border-leaf">
+            Notes
+        </th>
+    </tr>
+</thead>
+
+                <tbody class="bg-candle divide-y divide-leaf/50 text-juniper">
+
+                    <tr>
+                        <td class="pl-3 py-2 text-left font-bold bg-bow/80 text-candle">1:15 PM</td>
+                        <td class="px-3 py-2 font-semibold border-l border-leaf/50 text-juniper">Arrive at Heathrow</td>
+                        <td class="px-3 py-2 text-juniper border-l border-leaf/50">Head towards Immigration</td>
+                    </tr>
+
+                    <tr>
+                        <td class="pl-3 py-2 text-left font-bold bg-bow/80 text-candle">1:30 PM</td>
+                        <td class="px-3 py-2 font-semibold border-l border-leaf/50 text-juniper">Baggage & Immigration</td>
+                        <td class="px-3 py-2 text-juniper border-l border-leaf/50">Allow 75 minutes for this step.</td>
+                    </tr>
+
+                    <tr>
+                        <td class="pl-3 py-2 text-left font-bold bg-bow/80 text-candle">2:30 PM</td>
+                        <td class="px-3 py-2 font-semibold border-l border-leaf/50 text-juniper">Tube to Kings Cross</td>
+                        <td class="px-3 py-2 text-juniper border-l border-leaf/50">Load up oyster card. Take the Piccadilly line to King's Cross.</td>
+                    </tr>
+
+                    <tr>
+                        <td class="pl-3 py-2 text-left font-bold bg-bow/80 text-candle">3:30 PM</td>
+                        <td class="px-3 py-2 font-semibold border-l border-leaf/50 text-juniper">Walk to The Gyle</td>
+                        <td class="px-3 py-2 text-juniper border-l border-leaf/50">Short walk from Kings Cross tube exit.</td>
+                    </tr>
+
+                    <tr>
+                        <td class="pl-3 py-2 text-left font-bold bg-bow/80 text-candle">3:45 PM</td>
+                        <td class="px-3 py-2 font-semibold border-l border-leaf/50 text-juniper">Check in</td>
+                        <td class="px-3 py-2 text-juniper border-l border-leaf/50">Ask for a vase for flowers!</td>
+                    </tr>
+
+                    <tr>
+                        <td class="pl-3 py-2 text-left font-bold bg-bow/80 text-candle">4:00 PM</td>
+                        <td class="px-3 py-2 font-semibold border-l border-leaf/50 text-juniper">Supplies: Waitrose</td>
+                        <td class="px-3 py-2 text-juniper border-l border-leaf/50">Buy flowers and snacks for the week.</td>
+                    </tr>
+
+                    <tr>
+                        <td class="pl-3 py-2 text-left font-bold bg-bow/80 text-candle">4:45 PM</td>
+                        <td class="px-3 py-2 font-semibold border-l border-leaf/50 text-juniper">Unpack & Relax</td>
+                        <td class="px-3 py-2 text-juniper border-l border-leaf/50">Jet lag recovery time, set up the flowers. Unpack bags, take a nap.</td>
+                    </tr>
+
+                    <tr>
+                        <td class="pl-3 py-2 text-left font-bold bg-bow/80 text-candle">6:45 PM</td>
+                        <td class="px-3 py-2 font-semibold border-l border-leaf/50 text-juniper">Get ready for dinner</td>
+                        <td class="px-3 py-2 text-juniper border-l border-leaf/50">Walk towrds Burger King around 7:00</td>
+                    </tr>
+
+                    <tr>
+                        <td class="pl-3 py-2 text-left font-bold bg-bow/80 text-candle">7:15 PM</td>
+                        <td class="px-3 py-2 font-semibold border-l border-leaf/50 text-juniper">Dinner: Burger King</td>
+                        <td class="px-3 py-2 text-juniper border-l border-leaf/50">3 min from hotel</td>
+                    </tr>
+
+                    <tr>
+                        <td class="pl-3 py-2 text-left font-bold bg-bow/80 text-candle">8:15 PM</td>
+                        <td class="px-3 py-2 font-semibold border-l border-leaf/50 text-juniper">Drinks: Sweeties</td>
+                        <td class="px-3 py-2 text-juniper border-l border-leaf/50">Walk to the standard hotel from Burger King for coktails on the 10th floor with a great view of London.</td>
+                    </tr>
+
+                    <tr>
+                        <td class="pl-3 py-2 text-left font-bold bg-bow/80 text-candle">9:15 PM</td>
+                        <td class="px-3 py-2 font-semibold border-l border-leaf/50 text-juniper">Walk back & Wind down </td>
+                        <td class="px-3 py-2 text-juniper border-l border-leaf/50">Enjoy the lights around Kings Cross.</td>
+                    </tr>
+
+                    <tr>
+                        <td class="pl-3 py-2 text-left font-bold bg-bow/80 text-candle">10:00 PM</td>
+                        <td class="px-3 py-2 font-semibold border-l border-leaf/50 text-juniper">Good night!</td>
+                        <td class="px-3 py-2 text-juniper border-l border-leaf/50">Set alarm for Day 6!</td>
+                    </tr>
+
+                    </tbody>
+            </table>
+        </div>
+    </div>
+</section>
+</div>
+
+<div id="day6-content" class="day-content">
+<header class="bg-leaf text-candle p-8">
+
+<!-- Main Title/Heading 1: sets font size to 2.25rem, makes the font thick and heavy, adds 1rem of soace beneath, makes the letters closer together -->
+<h1 class="text-5xl font-extrabold mb-4 tracking-tight font-festive text-center text-shadow-subtle">
+London Day 6
+</h1>
+
+<!-- Theme Tag Settling In: text color set to warm wood, bg color set to candle, rounds the corners, fills tag box perfectly, adds internal padding, adds external margin, Creates an indented look -->
+<div class="text-center">
+    <p id="subtitle-settling" class="text-bow bg-frost rounded-lg inline-block px-3 py-1 text-sm font-semibold shadow-inner mr-2 mb-2">
+    Settling In
+    </p>
+
+    <p id="subtitle-food" class="text-bow bg-frost rounded-lg inline-block px-3 py-1 text-sm font-semibold shadow-inner mr-2 mb-2">
+    Fast Food Tasting
+    </p>
+
+    <p id="subtitle-drinks" class="text-bow bg-frost rounded-lg inline-block px-3 py-1 text-sm font-semibold shadow-inner mr-2">
+    Drinks with a View
+    </p>
+</div>
+
+</header>
+
+
+<!-- Section Start Theme: Adds 2rem of padding space inside section on all sides, sets a 4px bottom border, border color leaf at 50% transparency)-->
+
+<section class="p-4 border-4 border-leaf/80 bg-frost">
+
+    <div class="grid grid-cols-1 gap-4 text-sm">
+
+        <div class="bg-juniper/80 p-4 rounded-lg border-4 border-leaf">
+            <p class="font-semibold text-candle">Settling In:</p>
+            <p class="text-candle">Check In to the Gyle, equip the room with snack and flowers, unpack and rest</p>
+        </div>
+
+        <div class="bg-bow/80 p-4 rounded-lg border-4 border-leaf">
+            <p class="font-semibold text-candle">Fast Food Tasting:</p>
+            <p class="text-candle">Burger King in another country! Justin's first vegan Chicken Royale</p>
+        </div>
+
+        <div class="bg-juniper/80 p-4 rounded-lg border-4 border-leaf">
+            <p class="font-semibold text-candle">Drinks with a View:</p>
+            <p class="text-candle">Drinks on the 10th Floor of the Standard, beautiful views of London for our first night</p>
+        </div>
+
+        </div>
+</section>
+
+<section class="py-8 px-4 bg-leaf">
+
+   <div class="flex justify-between items-center mb-4">
+
+    <h2 class="text-2xl font-bold text-candle">
+        Schedule
+    </h2>
+
+</div>
+
+    <div id="scheduleContent" class="">
+
+        <div class="overflow-x-auto shadow-lg rounded-lg border border-leaf/30">
+
+            <table class="divide-y divide-juniper/20 table-fixed w-full">
+
+              <thead class="bg-bow text-candle">
+    <tr>
+        <th scope="col" class="w-[90px] pl-4 py-3 text-left text-sm font-bold uppercase tracking-wider rounded-tl-lg">
+            Time
+        </th>
+        <th scope="col" class="w-[200px] px-4 py-3 text-left text-sm font-bold uppercase tracking-wider border-l border-leaf">
+            Activity
+        </th>
+        <th scope="col" class="w-[250px] px-4 py-3 text-left text-sm font-bold uppercase tracking-wider rounded-tr-lg border-l border-leaf">
+            Notes
+        </th>
+    </tr>
+</thead>
+
+                <tbody class="bg-candle divide-y divide-leaf/50 text-juniper">
+
+                    <tr>
+                        <td class="pl-3 py-2 text-left font-bold bg-bow/80 text-candle">1:15 PM</td>
+                        <td class="px-3 py-2 font-semibold border-l border-leaf/50 text-juniper">Arrive at Heathrow</td>
+                        <td class="px-3 py-2 text-juniper border-l border-leaf/50">Head towards Immigration</td>
+                    </tr>
+
+                    <tr>
+                        <td class="pl-3 py-2 text-left font-bold bg-bow/80 text-candle">1:30 PM</td>
+                        <td class="px-3 py-2 font-semibold border-l border-leaf/50 text-juniper">Baggage & Immigration</td>
+                        <td class="px-3 py-2 text-juniper border-l border-leaf/50">Allow 75 minutes for this step.</td>
+                    </tr>
+
+                    <tr>
+                        <td class="pl-3 py-2 text-left font-bold bg-bow/80 text-candle">2:30 PM</td>
+                        <td class="px-3 py-2 font-semibold border-l border-leaf/50 text-juniper">Tube to Kings Cross</td>
+                        <td class="px-3 py-2 text-juniper border-l border-leaf/50">Load up oyster card. Take the Piccadilly line to King's Cross.</td>
+                    </tr>
+
+                    <tr>
+                        <td class="pl-3 py-2 text-left font-bold bg-bow/80 text-candle">3:30 PM</td>
+                        <td class="px-3 py-2 font-semibold border-l border-leaf/50 text-juniper">Walk to The Gyle</td>
+                        <td class="px-3 py-2 text-juniper border-l border-leaf/50">Short walk from Kings Cross tube exit.</td>
+                    </tr>
+
+                    <tr>
+                        <td class="pl-3 py-2 text-left font-bold bg-bow/80 text-candle">3:45 PM</td>
+                        <td class="px-3 py-2 font-semibold border-l border-leaf/50 text-juniper">Check in</td>
+                        <td class="px-3 py-2 text-juniper border-l border-leaf/50">Ask for a vase for flowers!</td>
+                    </tr>
+
+                    <tr>
+                        <td class="pl-3 py-2 text-left font-bold bg-bow/80 text-candle">4:00 PM</td>
+                        <td class="px-3 py-2 font-semibold border-l border-leaf/50 text-juniper">Supplies: Waitrose</td>
+                        <td class="px-3 py-2 text-juniper border-l border-leaf/50">Buy flowers and snacks for the week.</td>
+                    </tr>
+
+                    <tr>
+                        <td class="pl-3 py-2 text-left font-bold bg-bow/80 text-candle">4:45 PM</td>
+                        <td class="px-3 py-2 font-semibold border-l border-leaf/50 text-juniper">Unpack & Relax</td>
+                        <td class="px-3 py-2 text-juniper border-l border-leaf/50">Jet lag recovery time, set up the flowers. Unpack bags, take a nap.</td>
+                    </tr>
+
+                    <tr>
+                        <td class="pl-3 py-2 text-left font-bold bg-bow/80 text-candle">6:45 PM</td>
+                        <td class="px-3 py-2 font-semibold border-l border-leaf/50 text-juniper">Get ready for dinner</td>
+                        <td class="px-3 py-2 text-juniper border-l border-leaf/50">Walk towrds Burger King around 7:00</td>
+                    </tr>
+
+                    <tr>
+                        <td class="pl-3 py-2 text-left font-bold bg-bow/80 text-candle">7:15 PM</td>
+                        <td class="px-3 py-2 font-semibold border-l border-leaf/50 text-juniper">Dinner: Burger King</td>
+                        <td class="px-3 py-2 text-juniper border-l border-leaf/50">3 min from hotel</td>
+                    </tr>
+
+                    <tr>
+                        <td class="pl-3 py-2 text-left font-bold bg-bow/80 text-candle">8:15 PM</td>
+                        <td class="px-3 py-2 font-semibold border-l border-leaf/50 text-juniper">Drinks: Sweeties</td>
+                        <td class="px-3 py-2 text-juniper border-l border-leaf/50">Walk to the standard hotel from Burger King for coktails on the 10th floor with a great view of London.</td>
+                    </tr>
+
+                    <tr>
+                        <td class="pl-3 py-2 text-left font-bold bg-bow/80 text-candle">9:15 PM</td>
+                        <td class="px-3 py-2 font-semibold border-l border-leaf/50 text-juniper">Walk back & Wind down </td>
+                        <td class="px-3 py-2 text-juniper border-l border-leaf/50">Enjoy the lights around Kings Cross.</td>
+                    </tr>
+
+                    <tr>
+                        <td class="pl-3 py-2 text-left font-bold bg-bow/80 text-candle">10:00 PM</td>
+                        <td class="px-3 py-2 font-semibold border-l border-leaf/50 text-juniper">Good night!</td>
+                        <td class="px-3 py-2 text-juniper border-l border-leaf/50">Set alarm for Day 7!</td>
+                    </tr>
+
+                    </tbody>
+            </table>
+        </div>
+    </div>
+</section>
+</div>
+
+<div id="day7-content" class="day-content">
+<header class="bg-leaf text-candle p-8">
+
+<!-- Main Title/Heading 1: sets font size to 2.25rem, makes the font thick and heavy, adds 1rem of soace beneath, makes the letters closer together -->
+<h1 class="text-5xl font-extrabold mb-4 tracking-tight font-festive text-center text-shadow-subtle">
+London Day 7
+</h1>
+
+<!-- Theme Tag Settling In: text color set to warm wood, bg color set to candle, rounds the corners, fills tag box perfectly, adds internal padding, adds external margin, Creates an indented look -->
+<div class="text-center">
+    <p id="subtitle-settling" class="text-bow bg-frost rounded-lg inline-block px-3 py-1 text-sm font-semibold shadow-inner mr-2 mb-2">
+    Settling In
+    </p>
+
+    <p id="subtitle-food" class="text-bow bg-frost rounded-lg inline-block px-3 py-1 text-sm font-semibold shadow-inner mr-2 mb-2">
+    Fast Food Tasting
+    </p>
+
+    <p id="subtitle-drinks" class="text-bow bg-frost rounded-lg inline-block px-3 py-1 text-sm font-semibold shadow-inner mr-2">
+    Drinks with a View
+    </p>
+</div>
+
+</header>
+
+
+<!-- Section Start Theme: Adds 2rem of padding space inside section on all sides, sets a 4px bottom border, border color leaf at 50% transparency)-->
+
+<section class="p-4 border-4 border-leaf/80 bg-frost">
+
+    <div class="grid grid-cols-1 gap-4 text-sm">
+
+        <div class="bg-juniper/80 p-4 rounded-lg border-4 border-leaf">
+            <p class="font-semibold text-candle">Settling In:</p>
+            <p class="text-candle">Check In to the Gyle, equip the room with snack and flowers, unpack and rest</p>
+        </div>
+
+        <div class="bg-bow/80 p-4 rounded-lg border-4 border-leaf">
+            <p class="font-semibold text-candle">Fast Food Tasting:</p>
+            <p class="text-candle">Burger King in another country! Justin's first vegan Chicken Royale</p>
+        </div>
+
+        <div class="bg-juniper/80 p-4 rounded-lg border-4 border-leaf">
+            <p class="font-semibold text-candle">Drinks with a View:</p>
+            <p class="text-candle">Drinks on the 10th Floor of the Standard, beautiful views of London for our first night</p>
+        </div>
+
+        </div>
+</section>
+
+<section class="py-8 px-4 bg-leaf">
+
+   <div class="flex justify-between items-center mb-4">
+
+    <h2 class="text-2xl font-bold text-candle">
+        Schedule
+    </h2>
+
+</div>
+
+    <div id="scheduleContent" class="">
+
+        <div class="overflow-x-auto shadow-lg rounded-lg border border-leaf/30">
+
+            <table class="divide-y divide-juniper/20 table-fixed w-full">
+
+              <thead class="bg-bow text-candle">
+    <tr>
+        <th scope="col" class="w-[90px] pl-4 py-3 text-left text-sm font-bold uppercase tracking-wider rounded-tl-lg">
+            Time
+        </th>
+        <th scope="col" class="w-[200px] px-4 py-3 text-left text-sm font-bold uppercase tracking-wider border-l border-leaf">
+            Activity
+        </th>
+        <th scope="col" class="w-[250px] px-4 py-3 text-left text-sm font-bold uppercase tracking-wider rounded-tr-lg border-l border-leaf">
+            Notes
+        </th>
+    </tr>
+</thead>
+
+                <tbody class="bg-candle divide-y divide-leaf/50 text-juniper">
+
+                    <tr>
+                        <td class="pl-3 py-2 text-left font-bold bg-bow/80 text-candle">1:15 PM</td>
+                        <td class="px-3 py-2 font-semibold border-l border-leaf/50 text-juniper">Arrive at Heathrow</td>
+                        <td class="px-3 py-2 text-juniper border-l border-leaf/50">Head towards Immigration</td>
+                    </tr>
+
+                    <tr>
+                        <td class="pl-3 py-2 text-left font-bold bg-bow/80 text-candle">1:30 PM</td>
+                        <td class="px-3 py-2 font-semibold border-l border-leaf/50 text-juniper">Baggage & Immigration</td>
+                        <td class="px-3 py-2 text-juniper border-l border-leaf/50">Allow 75 minutes for this step.</td>
+                    </tr>
+
+                    <tr>
+                        <td class="pl-3 py-2 text-left font-bold bg-bow/80 text-candle">2:30 PM</td>
+                        <td class="px-3 py-2 font-semibold border-l border-leaf/50 text-juniper">Tube to Kings Cross</td>
+                        <td class="px-3 py-2 text-juniper border-l border-leaf/50">Load up oyster card. Take the Piccadilly line to King's Cross.</td>
+                    </tr>
+
+                    <tr>
+                        <td class="pl-3 py-2 text-left font-bold bg-bow/80 text-candle">3:30 PM</td>
+                        <td class="px-3 py-2 font-semibold border-l border-leaf/50 text-juniper">Walk to The Gyle</td>
+                        <td class="px-3 py-2 text-juniper border-l border-leaf/50">Short walk from Kings Cross tube exit.</td>
+                    </tr>
+
+                    <tr>
+                        <td class="pl-3 py-2 text-left font-bold bg-bow/80 text-candle">3:45 PM</td>
+                        <td class="px-3 py-2 font-semibold border-l border-leaf/50 text-juniper">Check in</td>
+                        <td class="px-3 py-2 text-juniper border-l border-leaf/50">Ask for a vase for flowers!</td>
+                    </tr>
+
+                    <tr>
+                        <td class="pl-3 py-2 text-left font-bold bg-bow/80 text-candle">4:00 PM</td>
+                        <td class="px-3 py-2 font-semibold border-l border-leaf/50 text-juniper">Supplies: Waitrose</td>
+                        <td class="px-3 py-2 text-juniper border-l border-leaf/50">Buy flowers and snacks for the week.</td>
+                    </tr>
+
+                    <tr>
+                        <td class="pl-3 py-2 text-left font-bold bg-bow/80 text-candle">4:45 PM</td>
+                        <td class="px-3 py-2 font-semibold border-l border-leaf/50 text-juniper">Unpack & Relax</td>
+                        <td class="px-3 py-2 text-juniper border-l border-leaf/50">Jet lag recovery time, set up the flowers. Unpack bags, take a nap.</td>
+                    </tr>
+
+                    <tr>
+                        <td class="pl-3 py-2 text-left font-bold bg-bow/80 text-candle">6:45 PM</td>
+                        <td class="px-3 py-2 font-semibold border-l border-leaf/50 text-juniper">Get ready for dinner</td>
+                        <td class="px-3 py-2 text-juniper border-l border-leaf/50">Walk towrds Burger King around 7:00</td>
+                    </tr>
+
+                    <tr>
+                        <td class="pl-3 py-2 text-left font-bold bg-bow/80 text-candle">7:15 PM</td>
+                        <td class="px-3 py-2 font-semibold border-l border-leaf/50 text-juniper">Dinner: Burger King</td>
+                        <td class="px-3 py-2 text-juniper border-l border-leaf/50">3 min from hotel</td>
+                    </tr>
+
+                    <tr>
+                        <td class="pl-3 py-2 text-left font-bold bg-bow/80 text-candle">8:15 PM</td>
+                        <td class="px-3 py-2 font-semibold border-l border-leaf/50 text-juniper">Drinks: Sweeties</td>
+                        <td class="px-3 py-2 text-juniper border-l border-leaf/50">Walk to the standard hotel from Burger King for coktails on the 10th floor with a great view of London.</td>
+                    </tr>
+
+                    <tr>
+                        <td class="pl-3 py-2 text-left font-bold bg-bow/80 text-candle">9:15 PM</td>
+                        <td class="px-3 py-2 font-semibold border-l border-leaf/50 text-juniper">Walk back & Wind down </td>
+                        <td class="px-3 py-2 text-juniper border-l border-leaf/50">Enjoy the lights around Kings Cross.</td>
+                    </tr>
+
+                    <tr>
+                        <td class="pl-3 py-2 text-left font-bold bg-bow/80 text-candle">10:00 PM</td>
+                        <td class="px-3 py-2 font-semibold border-l border-leaf/50 text-juniper">Good night!</td>
+                        <td class="px-3 py-2 text-juniper border-l border-leaf/50">Home Sweet Home</td>
+                    </tr>
+
+                    </tbody>
+            </table>
+        </div>
+    </div>
+</section>
+</div>
+
+<!-- Footer Content Box Start: Sets bg to color frost, text color to juniper, 32px padding on all 4 sides, rounded bottom edges -->
+<footer class="bg-frost text-juniper p-8 rounded-b-xl">
+
+<!-- Heading 3 Color Palette: Centers text horizontally, makes text bold, Adds 1rem margin below, sets font size to 20 px, adds 1px border beat text, sets border color to warn wood at 30% -->
+<h3 class="text-center font-bold mb-4 text-xl border-b border-warm-wood/30 pb-2 text-warm-wood">
+Color Palette Reference:
+</h3>
+
+<!-- Enables CSS Grid Layout: Creates 2 equal width columns, space between swatches 0.75rem -->
+<div class="grid grid-cols-2 gap-3">
+
+<!-- Bow Color Swatch Box -->
+<div class="p-2 rounded-lg shadow-md bg-bow h-full flex flex-col justify-center">
+<p class="font-bold text-sm text-candle leading-tight">BOW</p>
+<span class="text-xs font-normal text-candle/80 leading-tight">#7E2625</span>
+</div>
+
+<!-- Juniper Color Swatch Box -->
+<div class="p-2 rounded-lg shadow-md bg-juniper h-full flex flex-col justify-center">
+<p class="font-bold text-sm text-candle leading-tight">JUNIPER</p>
+<span class="text-xs font-normal text-candle/80 leading-tight">#292F17</span>
+</div>
+
+<!-- Candle Color Swatch Box -->
+<div class="p-2 rounded-lg shadow-md bg-candle h-full flex flex-col justify-center">
+<p class="font-bold text-sm text-juniper leading-tight">CANDLE</p>
+<span class="text-xs font-normal text-juniper/70 leading-tight">#F1ECDB</span>
+</div>
+
+<!-- Warm Wood Color Swatch Box -->
+<div class="p-2 rounded-lg shadow-md bg-warm-wood h-full flex flex-col justify-center">
+<p class="font-bold text-sm text-candle leading-tight">WARM WOOD</p>
+<span class="text-xs font-normal text-candle/80 leading-tight">#3C1B0F</span>
+</div>
+
+<!-- Leaf Color Swatch Box -->
+<div class="p-2 rounded-lg shadow-md bg-leaf h-full flex flex-col justify-center">
+<p class="font-bold text-sm text-juniper leading-tight">LEAF</p>
+<span class="text-xs font-normal text-juniper/70 leading-tight">#868859</span>
+</div>
+
+<!-- Frost Color Swatch Box -->
+<div class="p-2 rounded-lg shadow-md bg-frost border border-warm-wood/50 h-full flex flex-col justify-center">
+<p class="font-bold text-sm text-juniper leading-tight">FROST</p>
+<span class="text-xs font-normal text-juniper/70 leading-tight">#E0DED3</span>
+</div>
+</div>
+
+<!-- Holly Color Swatch -->
+<div class="p-2 rounded-lg shadow-md bg-holly h-full flex flex-col justify-center">
+<p class="font-bold text-sm text-candle leading-tight">HOLLY</p>
+<span class="text-xs font-normal text-candle/80 leading-tight">#B22222</span>
+</div>
+
+
+<!-- Footer Note -->
+<p class="text-center text-xs mt-3 text-juniper/70">
+Palette references for easy modification.
+</p>
+
+<!-- End of Footer -->
+</footer>
+</div>
+
+<!-- JS Schedule Toggle Start -->
+<script>
+    function switchDay() {
+        // 1. Get the value of the selected option (e.g., 'day1-content', 'day2-content')
+        const selector = document.getElementById('daySelector');
+        const selectedDayId = selector.value;
+
+        // 2. Find all day content containers
+        const dayContainers = document.querySelectorAll('.day-content');
+
+        // 3. Loop through all containers
+        dayContainers.forEach(container => {
+            // Check if the container's ID matches the selected option's value
+            if (container.id === selectedDayId) {
+                // Show the selected container by removing the 'hidden' class
+                container.classList.remove('hidden');
+            } else {
+                // Hide all other containers by adding the 'hidden' class
+                container.classList.add('hidden');
+            }
+        });
+    }
+
+    // Initialize the view when the page loads
+    document.addEventListener('DOMContentLoaded', () => {
+        // Run the function to ensure the correct day (Day 2 in this case) is visible on load.
+        switchDay();
+    });
+</script>
+
+
+</body>
+</html>
